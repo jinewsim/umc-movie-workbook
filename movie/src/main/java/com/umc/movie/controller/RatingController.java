@@ -20,7 +20,6 @@ public class RatingController {
 
     private final RatingService ratingService;
 
-    // 5주차: 회원별 평점 조회
     @GetMapping("/{memberId}/ratings")
     public List<RatingResponse> getMemberRatings(
             @PathVariable Long memberId
@@ -28,7 +27,6 @@ public class RatingController {
         return ratingService.getRatingsByMember(memberId);
     }
 
-    // 6주차: 평점 등록
     @PostMapping("/{memberId}/ratings")
     public ResponseEntity<ApiResponse<Long>> create(
             @PathVariable Long memberId,
@@ -43,7 +41,6 @@ public class RatingController {
                 ));
     }
 
-    // 6주차: 평점 수정
     @PatchMapping("/{memberId}/ratings/{ratingId}")
     public ResponseEntity<ApiResponse<Void>> update(
             @PathVariable Long memberId,
@@ -57,7 +54,6 @@ public class RatingController {
         );
     }
 
-    // 6주차: 평점 삭제
     @DeleteMapping("/{memberId}/ratings/{ratingId}")
     public ResponseEntity<Void> delete(
             @PathVariable Long memberId,

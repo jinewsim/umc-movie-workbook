@@ -19,19 +19,16 @@ public class MemberController {
 
     private final MemberService memberService;
 
-    // 5주차: 닉네임 중복 확인
     @GetMapping("/nickname/{nickname}")
     public NicknameCheckResponse checkNickname(@PathVariable String nickname) {
         return memberService.checkNickname(nickname);
     }
 
-    // 5주차: 이메일 중복 확인
     @GetMapping("/email/{email}")
     public EmailCheckResponse checkEmail(@PathVariable String email) {
         return memberService.checkEmail(email);
     }
 
-    // 6주차: 회원가입 API
     @PostMapping
     public ResponseEntity<ApiResponse<MemberResponse>> signUp(
             @Valid @RequestBody SignUpRequest request
