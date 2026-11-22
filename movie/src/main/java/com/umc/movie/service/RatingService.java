@@ -6,13 +6,13 @@ import com.umc.movie.dto.RatingResponse;
 import com.umc.movie.dto.UpdateRatingRequest;
 import com.umc.movie.entity.Member;
 import com.umc.movie.entity.Rating;
+import com.umc.movie.exception.ApiException;
 import com.umc.movie.repository.MemberRepository;
 import com.umc.movie.repository.RatingRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -23,13 +23,13 @@ public class RatingService {
     private final RatingRepository ratingRepository;
     private final MemberRepository memberRepository;
 
-    // 5주차: 회원별 평점 조회
     @Transactional(readOnly = true)
     public List<RatingResponse> getRatingsByMember(Long memberId) {
         if (!memberRepository.existsById(memberId)) {
-            throw new ResponseStatusException(
+            throw new ApiException(
                     HttpStatus.NOT_FOUND,
-                    "존재하지 않는 유저입니다."
+                    "MEMBER404_1",
+                    "해당 회원을 찾을 수 없습니다."
             );
         }
 
@@ -40,26 +40,26 @@ public class RatingService {
                 .toList();
     }
 
-    // 6주차: 평점 등록
     @Transactional
-    public Long create(Long memberId, CreateRatingRequest request) {
+    public RatingResponse create(Long memberId, CreateRatingRequest request) {
 
-        // 1. 회원 존재 여부 확인
         Member member = memberRepository.findById(memberId)
-                .orElseThrow(() -> new ResponseStatusException(
+                .orElseThrow(() -> new ApiException(
                         HttpStatus.NOT_FOUND,
-                        "존재하지 않는 유저입니다."
+                        "MEMBER404_1",
+                        "해당 회원을 찾을 수 없습니다."
                 ));
 
-        // 2. 같은 영화에 평점을 등록했는지 확인
         if (ratingRepository.existsByMember_MemberIdAndMovieId(
-                memberId, request.movieId())) {
-            throw new IllegalArgumentException(
+                memberId, request.movieId()
+        )) {
+            throw new ApiException(
+                    HttpStatus.CONFLICT,
+                    "RATING409_1",
                     "이미 이 영화에 평점을 남기셨습니다."
             );
         }
 
-        // 3. 평점 객체 생성
         Rating rating = Rating.builder()
                 .member(member)
                 .movieId(request.movieId())
@@ -67,18 +67,16 @@ public class RatingService {
                 .comment(request.comment())
                 .build();
 
-        // 4. DB에 저장하고 평점 ID 반환
-        return ratingRepository.save(rating).getRatingId();
+        return RatingResponse.from(ratingRepository.save(rating));
     }
 
-    // 6주차: 평점 수정
     @Transactional
-    public void update(
-            Long ratingId,
+    public RatingResponse update(
             Long memberId,
+            Long ratingId,
             UpdateRatingRequest request
     ) {
-        Rating rating = findOwnedRating(ratingId, memberId);
+        Rating rating = findOwnedRating(memberId, ratingId);
 
         rating.update(
                 request.score(),
@@ -86,29 +84,30 @@ public class RatingService {
         );
 
         ratingRepository.save(rating);
+
+        return RatingResponse.from(rating);
     }
 
-    // 6주차: 평점 삭제
     @Transactional
-    public void delete(Long ratingId, Long memberId) {
-        Rating rating = findOwnedRating(ratingId, memberId);
+    public void delete(Long memberId, Long ratingId) {
+        Rating rating = findOwnedRating(memberId, ratingId);
 
         ratingRepository.delete(rating);
     }
 
-    // 6주차: 평점 존재 여부 및 작성자 확인
-    private Rating findOwnedRating(Long ratingId, Long memberId) {
+    private Rating findOwnedRating(Long memberId, Long ratingId) {
 
         Rating rating = ratingRepository.findById(ratingId)
-                .orElseThrow(() -> new ResponseStatusException(
+                .orElseThrow(() -> new ApiException(
                         HttpStatus.NOT_FOUND,
-                        "존재하지 않는 평점입니다."
+                        "RATING404_1",
+                        "해당 평점을 찾을 수 없습니다."
                 ));
 
-        // 평점 작성자와 요청 회원이 다르면 수정/삭제 불가
         if (!rating.getMember().getMemberId().equals(memberId)) {
-            throw new ResponseStatusException(
+            throw new ApiException(
                     HttpStatus.FORBIDDEN,
+                    "RATING403_1",
                     "본인이 작성한 평점만 수정하거나 삭제할 수 있습니다."
             );
         }
