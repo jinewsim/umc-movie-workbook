@@ -35,3 +35,10 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### 10주차: 비밀 값과 키 파일은 올리지 않아요 ###
+*.pem
+.env
+.env.*
+!.env.example
+!.env.production.example
