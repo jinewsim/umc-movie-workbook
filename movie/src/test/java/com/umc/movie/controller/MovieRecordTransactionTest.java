@@ -24,15 +24,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * 선택 미션: POST /movie-records의 트랜잭션이 정말 평점까지 되돌리는지 증명합니다.
- *
- * 이 클래스에는 일부러 @Transactional을 붙이지 않았습니다.
- * 테스트 클래스에 @Transactional이 있으면 서비스의 트랜잭션이 테스트 트랜잭션에 합류해서,
- * 서비스에서 예외가 나도 롤백은 테스트가 끝날 때로 미뤄집니다.
- * 그러면 같은 트랜잭션 안에서 평점 개수를 세었을 때 저장된 평점이 그대로 보여서 "되돌렸는가"를 확인할 수 없습니다.
- * 그래서 서비스의 트랜잭션이 스스로 커밋/롤백하도록 두고, 데이터 정리는 @AfterEach에서 직접 합니다.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 class MovieRecordTransactionTest {
@@ -71,7 +62,6 @@ class MovieRecordTransactionTest {
 
     @AfterEach
     void tearDown() {
-        // @Transactional이 없으므로 테스트가 남긴 데이터를 직접 지웁니다. (자식 테이블부터)
         favoriteRepository.deleteAll();
         ratingRepository.deleteAll();
         memberRepository.deleteAll();

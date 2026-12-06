@@ -34,7 +34,6 @@ public class AuthController {
                     토큰 없이 호출하는 공개 API입니다.
                     """
     )
-    // 우리가 만든 공통 응답 DTO 이름도 ApiResponse라서, Swagger 쪽 애노테이션은 풀네임으로 적습니다.
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(
                     responseCode = "200", description = "로그인 성공 (COMMON200)",

@@ -30,7 +30,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @Tag(name = "즐겨찾기", description = "로그인한 회원의 영화 즐겨찾기 API")
-@SecurityRequirement(name = SwaggerConfig.BEARER_AUTH) // 이 컨트롤러의 모든 API가 토큰을 요구합니다
+@SecurityRequirement(name = SwaggerConfig.BEARER_AUTH)
 public class FavoriteController {
 
     private final FavoriteService favoriteService;
@@ -39,7 +39,6 @@ public class FavoriteController {
             summary = "즐겨찾기 등록",
             description = "토큰의 주인인 회원이 TMDB 영화 ID 하나를 즐겨찾기에 추가합니다. 토큰이 필요합니다."
     )
-    // 우리가 만든 공통 응답 DTO 이름도 ApiResponse라서, Swagger 쪽 애노테이션은 풀네임으로 적습니다.
     @ApiResponses({
             @io.swagger.v3.oas.annotations.responses.ApiResponse(
                     responseCode = "201", description = "즐겨찾기 등록 성공",

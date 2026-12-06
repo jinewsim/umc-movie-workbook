@@ -23,16 +23,16 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest        // 진짜 서버를 띄우듯 모든 Bean을 올립니다
-@AutoConfigureMockMvc  // HTTP 요청을 흉내 내는 MockMvc를 준비합니다
-@Transactional         // 테스트가 끝나면 저장한 데이터를 되돌립니다
+@SpringBootTest
+@AutoConfigureMockMvc
+@Transactional
 class FavoriteApiTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
-    private ObjectMapper objectMapper; // 객체를 JSON 문자열로 바꿔줍니다
+    private ObjectMapper objectMapper;
 
     @Autowired
     private MemberRepository memberRepository;
@@ -48,10 +48,9 @@ class FavoriteApiTest {
 
     @BeforeEach
     void setUp() {
-        // 로그인한 회원이 있어야 하므로 회원을 한 명 저장하고 토큰을 직접 발급합니다.
         member = memberRepository.save(Member.builder()
                 .email("challenger@umc.com")
-                .password("$2a$10$abcdefghijklmnopqrstuv") // 로그인 API를 거치지 않으므로 아무 값이나 괜찮습니다
+                .password("$2a$10$abcdefghijklmnopqrstuv")
                 .nickname("영화조아")
                 .build());
 

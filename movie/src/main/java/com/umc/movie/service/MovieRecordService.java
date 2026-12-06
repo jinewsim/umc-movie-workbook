@@ -45,9 +45,6 @@ public class MovieRecordService {
 
         FavoriteResponse favoriteResponse = null;
         if (request.addToFavorites()) {
-            // 9주차: 평점을 먼저 저장한 "뒤"에 즐겨찾기 중복을 확인합니다.
-            // 여기서 예외가 나면 바로 위에서 저장한 평점까지 트랜잭션이 함께 되돌려야 하므로,
-            // 테스트로 "평점도 남지 않았다"를 확인할 수 있습니다.
             if (favoriteRepository.existsByMember_MemberIdAndMovieId(memberId, request.movieId())) {
                 throw new ApiException(HttpStatus.CONFLICT, "FAVORITE409_1",
                         "이미 이 영화를 즐겨찾기하셨습니다.");

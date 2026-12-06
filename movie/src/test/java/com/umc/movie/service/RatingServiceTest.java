@@ -29,13 +29,13 @@ import static org.mockito.Mockito.verify;
 class RatingServiceTest {
 
     @Mock
-    private RatingRepository ratingRepository; // 진짜 DB 대신 들어가는 가짜 Repository
+    private RatingRepository ratingRepository;
 
     @Mock
     private MemberRepository memberRepository;
 
     @InjectMocks
-    private RatingService ratingService; // 위의 가짜 두 개를 주입받은 진짜 Service
+    private RatingService ratingService;
 
     private Member createMember(Long memberId, String email, String nickname) {
         Member member = Member.builder()
@@ -43,7 +43,6 @@ class RatingServiceTest {
                 .password("암호화된비밀번호")
                 .nickname(nickname)
                 .build();
-        // memberId는 DB가 만들어주는 값이라 빌더에 없습니다. 테스트에서는 직접 채워 넣습니다.
         ReflectionTestUtils.setField(member, "memberId", memberId);
         return member;
     }

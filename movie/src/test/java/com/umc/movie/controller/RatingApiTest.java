@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Transactional // 테스트가 끝나면 저장한 데이터를 되돌립니다
+@Transactional
 class RatingApiTest {
 
     @Autowired
@@ -46,7 +46,6 @@ class RatingApiTest {
 
     @BeforeEach
     void setUp() {
-        // 로그인한 회원을 한 명 저장하고 토큰을 직접 발급합니다.
         Member member = memberRepository.save(Member.builder()
                 .email("rater@umc.com")
                 .password("$2a$10$abcdefghijklmnopqrstuv")

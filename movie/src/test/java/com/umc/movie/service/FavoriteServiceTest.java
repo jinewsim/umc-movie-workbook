@@ -23,17 +23,17 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-@ExtendWith(MockitoExtension.class) // @Mock이 붙은 가짜 객체를 만들어주는 확장입니다
+@ExtendWith(MockitoExtension.class)
 class FavoriteServiceTest {
 
     @Mock
-    private FavoriteRepository favoriteRepository; // 진짜 DB 대신 들어가는 가짜 Repository
+    private FavoriteRepository favoriteRepository;
 
     @Mock
     private MemberRepository memberRepository;
 
     @InjectMocks
-    private FavoriteService favoriteService; // 위의 가짜 두 개를 주입받은 진짜 Service
+    private FavoriteService favoriteService;
 
     private final Member member = Member.builder()
             .email("challenger@umc.com")

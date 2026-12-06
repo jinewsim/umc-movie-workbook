@@ -1,4 +1,3 @@
-# 로컬 개발: 내 컴퓨터의 MySQL
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/umc_movie
